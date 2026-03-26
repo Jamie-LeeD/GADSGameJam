@@ -2,9 +2,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import sys
 from typing import Dict, Optional
 
 import pygame
+
+
+def _runtime_base_dir() -> Path:
+    """Return the correct base path for dev runs and PyInstaller builds."""
+    # PyInstaller onefile extracts data to a temp folder exposed as sys._MEIPASS.
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(getattr(sys, "_MEIPASS")).resolve()
+    # Normal Python execution: use this file's directory.
+    return Path(__file__).resolve().parent
 
 
 @dataclass
@@ -22,7 +32,7 @@ class AssetManager:
     Missing files are handled gracefully: the entry is set to None and a warning is printed.
     """
 
-    base_dir: Path = field(default_factory=lambda: Path(__file__).resolve().parent)
+    base_dir: Path = field(default_factory=_runtime_base_dir)
 
     image_paths: Dict[str, str] = field(
         default_factory=lambda: {

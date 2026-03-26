@@ -729,11 +729,11 @@ class Game:
             "#....B...T#.......D#",
             "#S##.......#S#####T#",
             "#..#####...#.......#",
-            "#..##..#.P.#..##...#",
+            "#..##.O#.P.#..##...#",
             "#......#####..##...#",
             "#..##########B.#...#",
             "#..........#...#...#",
-            "#######....#...###S#",
+            "#######....B...###S#",
             "#...........#......#",
             "#..#######..#####.##",
             "#.................##",
@@ -745,11 +745,14 @@ class Game:
 
     # Optional per-level message shown during gameplay (HUD). Missing -> show nothing.
     LEVEL_MESSAGES: Dict[int, str] = {
-        0: "Move blocks onto the pressure plate",
-        1: "Try using multiple blocks",
-        2: "Rotate objects to unlock the door",
-        3: "Avoid the hero!",
-        4: "Watch out for spikes!",
+        0: "Use WASD to move around.",
+        1: "Push the crate onto the pressure plate to unlock the door.",
+        2: "If you get stuck, you can always reset the level in the pause menu. Press ESC",
+        3: "Sometimes you need to rotate the object to unlock the door. Press E to rotate.",
+        4: "Some puzzles need you rotate objects and to activate pressure plates.",
+        5: "The hero will try to stop you. Avoid him!",
+        6: "Watch out for spikes!",
+        7: "This one is hard but we are almost done!",
     }
 
     def __init__(self, tile_size: int = 32, fps: int = 60, window_margin: int = 0):
